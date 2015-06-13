@@ -1,0 +1,135 @@
+package fr.penard.timelapseremote;
+
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LightingColorFilter;
+import android.graphics.drawable.Drawable;
+import android.support.v7.app.ActionBar;
+import android.app.Fragment;
+import android.app.FragmentTransaction;
+import android.support.v7.app.ActionBarDrawerToggle;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
+import android.util.Log;
+import android.view.GestureDetector;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.View;
+import android.support.v4.widget.DrawerLayout;
+
+import android.support.v7.widget.Toolbar;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity implements DrawerAdapter.DrawerAdapterCallback {
+
+
+    private Toolbar toolbar;
+
+    RecyclerView mRecyclerView;                           // Declaring RecyclerView
+    RecyclerView.Adapter mAdapter;                        // Declaring Adapter For Recycler View
+    RecyclerView.LayoutManager mLayoutManager;            // Declaring Layout Manager as a linear layout manager
+    DrawerLayout Drawer;                                  // Declaring DrawerLayout
+
+    ActionBarDrawerToggle mDrawerToggle;                  // Declaring Action Bar Drawer Toggle
+
+    FragmentCollection fragmentCollection;
+
+    Bundle savedInstanceState;
+
+    boolean refresh = false;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        this.savedInstanceState = savedInstanceState;
+        setContentView(R.layout.activity_main);
+
+        fragmentCollection = new FragmentCollection();
+        fragmentCollection.addFragment(getString(R.string.title_timelapse), R.drawable.ic_timelapse, new Timelapse());
+        fragmentCollection.addFragment(getString(R.string.title_settings), R.drawable.ic_settings, new Settings());
+
+        toolbar = (Toolbar) findViewById(R.id.tool_bar);
+        setSupportActionBar(toolbar); // Attaching the layout to the toolbar object
+
+        mRecyclerView = (RecyclerView) findViewById(R.id.recycler_view); // Assigning the RecyclerView Object to the xml View
+        mRecyclerView.setHasFixedSize(true);                            // Letting the system know that the list objects are of fixed size
+
+        mAdapter = new DrawerAdapter(fragmentCollection, this);       // Creating the Adapter of MyAdapter class(which we are going to see in a bit)
+        mRecyclerView.setAdapter(mAdapter);                              // Setting the adapter to RecyclerView
+
+        mLayoutManager = new LinearLayoutManager(this);                 // Creating a layout Manager
+        mRecyclerView.setLayoutManager(mLayoutManager);                 // Setting the layout Manager
+
+        Drawer = (DrawerLayout) findViewById(R.id.drawer_layout);        // Drawer object Assigned to the view
+        mDrawerToggle = new ActionBarDrawerToggle(this,Drawer,toolbar,R.string.navigation_drawer_open,R.string.navigation_drawer_close){
+
+            @Override
+            public void onDrawerOpened(View drawerView) {
+                super.onDrawerOpened(drawerView);
+                // code here will execute once the drawer is opened( As I dont want anything happened whe drawer is
+                // open I am not going to put anything here)
+            }
+
+            @Override
+            public void onDrawerClosed(View drawerView) {
+                super.onDrawerClosed(drawerView);
+                // Code here will execute once drawer is closed
+            }
+        }; // Drawer Toggle Object Made
+
+        Drawer.setDrawerListener(mDrawerToggle); // Drawer Listener set to the Drawer toggle
+        mDrawerToggle.syncState();               // Finally we set the drawer toggle sync State
+
+        onItemClicked(0);
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        // Handle action bar item clicks here. The action bar will
+        // automatically handle clicks on the Home/Up button, so long
+        // as you specify a parent activity in AndroidManifest.xml.
+        int id = item.getItemId();
+
+        //noinspection SimplifiableIfStatement
+        if (id == R.id.item_refresh) {
+            if (refresh) {
+                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_white_36dp);
+                toolbar.getMenu().findItem(R.id.item_status).setIcon(R.drawable.ic_help_circle_white);
+            } else
+                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_blue);
+
+            refresh = !refresh;
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    @Override
+    public void onItemClicked(int itemClicked) {
+        getFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragmentCollection.getFragment(itemClicked))
+                .commit();
+
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar == null)
+            toolbar.setTitle(fragmentCollection.getFragmentName(itemClicked));
+        else
+            actionBar.setTitle(fragmentCollection.getFragmentName(itemClicked));
+
+        Drawer.closeDrawers();
+    }
+}
