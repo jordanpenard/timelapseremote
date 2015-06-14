@@ -1,27 +1,17 @@
 package fr.penard.timelapseremote;
 
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LightingColorFilter;
-import android.graphics.drawable.Drawable;
 import android.support.v7.app.ActionBar;
-import android.app.Fragment;
-import android.app.FragmentTransaction;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
-import android.util.Log;
-import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.support.v4.widget.DrawerLayout;
 
 import android.support.v7.widget.Toolbar;
-import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity implements DrawerAdapter.DrawerAdapterCallback {
 
@@ -58,7 +48,7 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         mRecyclerView = (RecyclerView) findViewById(R.id.recycler_view); // Assigning the RecyclerView Object to the xml View
         mRecyclerView.setHasFixedSize(true);                            // Letting the system know that the list objects are of fixed size
 
-        mAdapter = new DrawerAdapter(fragmentCollection, this);       // Creating the Adapter of MyAdapter class(which we are going to see in a bit)
+        mAdapter = new DrawerAdapter(fragmentCollection, this, mRecyclerView);       // Creating the Adapter of MyAdapter class(which we are going to see in a bit)
         mRecyclerView.setAdapter(mAdapter);                              // Setting the adapter to RecyclerView
 
         mLayoutManager = new LinearLayoutManager(this);                 // Creating a layout Manager
@@ -107,7 +97,7 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
                 toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_white_36dp);
                 toolbar.getMenu().findItem(R.id.item_status).setIcon(R.drawable.ic_help_circle_white);
             } else
-                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_blue);
+                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_checked);
 
             refresh = !refresh;
 

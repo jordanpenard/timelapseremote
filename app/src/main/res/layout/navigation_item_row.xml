@@ -5,6 +5,7 @@
     android:paddingBottom="10dp"
     android:layout_height="wrap_content"
     android:clickable="true"
+    android:drawSelectorOnTop="true"
     android:background="?attr/selectableItemBackground"
     android:orientation="horizontal">
 

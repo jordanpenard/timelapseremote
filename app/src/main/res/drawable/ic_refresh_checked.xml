@@ -2,4 +2,4 @@
 <bitmap
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:src="@drawable/ic_refresh_white_36dp"
-    android:tint="@color/color_ic_refresh"/>
+    android:tint="@color/color_ic_refresh_checked"/>
