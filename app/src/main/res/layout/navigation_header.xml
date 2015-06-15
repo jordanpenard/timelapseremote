@@ -1,21 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:paddingTop="80dp"
-    android:paddingBottom="10dp"
-    android:paddingStart="10dp"
-    android:paddingEnd="10dp"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@color/ColorPrimary"
-    android:orientation="vertical">
+    android:elevation="4dp"
+    android:background="@color/primary_text_default_material_dark">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="157dp"
+        android:src="@drawable/drawer_header"
+        android:scaleType="centerCrop"/>
 
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingTop="120dp"
+        android:paddingBottom="10dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:shadowColor="@color/background_material_dark"
+        android:shadowRadius="1.2"
+        android:shadowDx="1.0"
+        android:shadowDy="1.0"
         android:textAppearance="?android:attr/textAppearanceMedium"
         android:text="@string/app_name"
-        android:textColor="@color/abc_primary_text_disable_only_material_dark"
-        android:gravity="right"/>
+        android:textColor="@color/abc_primary_text_disable_only_material_dark" />
 
-</LinearLayout>
+</RelativeLayout>

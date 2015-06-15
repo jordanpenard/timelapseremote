@@ -29,17 +29,13 @@
         android:layout_height="match_parent"
         android:layout_gravity="left"
         android:orientation="vertical"
+        android:clipToPadding="false"
         android:id="@+id/drawer">
 
         <include
             android:id="@+id/navigation_header"
             layout="@layout/navigation_header">
         </include>
-
-        <View
-            android:layout_width="fill_parent"
-            android:layout_height="1dp"
-            android:background="@android:color/darker_gray"/>
 
         <android.support.v7.widget.RecyclerView
             android:id="@+id/recycler_view"

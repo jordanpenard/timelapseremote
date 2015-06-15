@@ -1,17 +1,20 @@
 package fr.penard.timelapseremote;
 
+import android.content.Context;
 import android.support.v7.app.ActionBar;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.support.v4.widget.DrawerLayout;
 
 import android.support.v7.widget.Toolbar;
+import android.view.inputmethod.InputMethodManager;
 
 public class MainActivity extends AppCompatActivity implements DrawerAdapter.DrawerAdapterCallback {
 
@@ -56,6 +59,19 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
         Drawer = (DrawerLayout) findViewById(R.id.drawer_layout);        // Drawer object Assigned to the view
         mDrawerToggle = new ActionBarDrawerToggle(this,Drawer,toolbar,R.string.navigation_drawer_open,R.string.navigation_drawer_close){
+
+            // Clear focus and close the keyboard when the drawer move
+            public void onDrawerStateChanged (int newState) {
+                if (newState == DrawerLayout.STATE_SETTLING){
+                    View current = getCurrentFocus();
+                    if (current != null) {
+                        current.clearFocus();
+                        InputMethodManager imm = (InputMethodManager)getSystemService(
+                                Context.INPUT_METHOD_SERVICE);
+                        imm.hideSoftInputFromWindow(current.getWindowToken(), 0);
+                    }
+                }
+            }
 
             @Override
             public void onDrawerOpened(View drawerView) {

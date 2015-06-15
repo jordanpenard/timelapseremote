@@ -1,5 +1,5 @@
 <resources>
-    <color name="colorControlActivated">#2196F3</color>
+    <color name="colorAccent">#2196F3</color>
     <color name="ColorPrimary">#2196F3</color>
     <color name="ColorPrimaryDark">#1976D2</color>
     <color name="color_ic_refresh_checked">#BDBDBD</color>
