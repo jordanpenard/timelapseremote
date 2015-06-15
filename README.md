@@ -10,3 +10,7 @@
 
 * Summary of set up
 * TODO
+
+### External libraries used ###
+
+* [ rengwuxian/MaterialEditText ](https://github.com/rengwuxian/MaterialEditText)
