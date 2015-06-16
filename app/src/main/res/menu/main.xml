@@ -4,11 +4,11 @@
     tools:context=".MainActivity">
     <item android:id="@+id/item_status"
         android:title="@string/item_status"
-        android:icon="@drawable/ic_help_circle_white"
+        android:icon="@drawable/status_unknown"
         android:enabled="false"
         app:showAsAction="withText|ifRoom" />
     <item android:id="@+id/item_refresh"
         android:title="@string/item_refresh"
-        android:icon="@drawable/ic_refresh_white_36dp"
+        android:icon="@drawable/refresh_white"
         app:showAsAction="withText|ifRoom" />
 </menu>

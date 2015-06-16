@@ -1,6 +1,10 @@
 <resources>
-    <color name="colorAccent">#2196F3</color>
-    <color name="ColorPrimary">#2196F3</color>
-    <color name="ColorPrimaryDark">#1976D2</color>
-    <color name="color_ic_refresh_checked">#BDBDBD</color>
+    <color name="colorAccent">#4FC3F7</color>
+    <color name="ColorPrimary">#3F51B5</color>
+    <color name="ColorPrimaryDark">#303F9F</color>
+    <color name="lightGray">#F8F8F8</color>
+    <color name="gray">#ABABAB</color>
+    <color name="darkGray">#424242</color>
+    <color name="rippleEffectColor">#DDD</color>
+    <color name="statusIcon">#FFF</color>
 </resources>

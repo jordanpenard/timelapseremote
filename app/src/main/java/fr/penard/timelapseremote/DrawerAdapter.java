@@ -37,6 +37,7 @@ public class DrawerAdapter extends RecyclerView.Adapter<ViewHolder> implements V
     @Override
     public void onItemClicked(int itemClicked) {
         mainActivityCallback.onItemClicked(itemClicked);
+
         makeViewUnselected(recyclerView.getChildAt(selectedItem));
         selectedItem = itemClicked;
         makeViewSelected(recyclerView.getChildAt(selectedItem));

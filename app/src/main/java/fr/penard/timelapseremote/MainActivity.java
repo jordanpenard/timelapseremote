@@ -42,8 +42,8 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         setContentView(R.layout.activity_main);
 
         fragmentCollection = new FragmentCollection();
-        fragmentCollection.addFragment(getString(R.string.title_timelapse), R.drawable.ic_timelapse, new Timelapse());
-        fragmentCollection.addFragment(getString(R.string.title_settings), R.drawable.ic_settings, new Settings());
+        fragmentCollection.addFragment(getString(R.string.title_timelapse), R.drawable.mode_timelapse, new Timelapse());
+        fragmentCollection.addFragment(getString(R.string.title_settings), R.drawable.mode_setting, new Settings());
 
         toolbar = (Toolbar) findViewById(R.id.tool_bar);
         setSupportActionBar(toolbar); // Attaching the layout to the toolbar object
@@ -110,10 +110,9 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         //noinspection SimplifiableIfStatement
         if (id == R.id.item_refresh) {
             if (refresh) {
-                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_white_36dp);
-                toolbar.getMenu().findItem(R.id.item_status).setIcon(R.drawable.ic_help_circle_white);
+                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_white);
             } else
-                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.ic_refresh_checked);
+                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_color_accent);
 
             refresh = !refresh;
 
