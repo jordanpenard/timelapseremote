@@ -10,5 +10,5 @@
     <item android:id="@+id/item_refresh"
         android:title="@string/item_refresh"
         android:icon="@drawable/refresh_white"
-        app:showAsAction="withText|ifRoom" />
+        app:showAsAction="ifRoom" />
 </menu>

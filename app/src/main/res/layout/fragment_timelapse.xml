@@ -13,6 +13,7 @@
         android:orientation="vertical"
         android:descendantFocusability="beforeDescendants"
         android:focusableInTouchMode="true"
+        android:animateLayoutChanges="true"
         android:padding="16dp">
 
         <com.rengwuxian.materialedittext.MaterialEditText
@@ -86,62 +87,78 @@
                 android:gravity="right"
                 android:inputType="number"
                 android:maxLength="2"
-                android:nextFocusDown="@+id/angle"
                 android:textSize="40sp"/>
 
         </LinearLayout>
 
-        <TextView
+        <CheckBox
             android:layout_width="wrap_content"
-            style="@style/TextCustomStyle"
-            android:text="Moving direction"
-            android:paddingTop="10dp"
-            android:textSize="12sp"
-            android:id="@+id/label2"/>
-
-        <RadioGroup
-            android:id="@+id/movingDirection"
-            android:orientation="horizontal"
-            android:paddingBottom="10dp"
             android:layout_height="wrap_content"
-            android:layout_width="match_parent">
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:checked="true"
+            android:text="Moving timelapse"
+            android:textColor="@color/darkGray"
+            android:textSize="16sp"
+            android:id="@+id/moving_timelapse" />
 
-            <RadioButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:button="@drawable/move_left"
-                android:paddingRight="10dp"
-                android:id="@+id/moveLeft" />
-
-            <RadioButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:button="@drawable/move_right"
-                android:checked="true"
-                android:id="@+id/moveRight" />
-
-        </RadioGroup>
-
-        <com.rengwuxian.materialedittext.MaterialEditText
-            android:id="@+id/angle"
+        <LinearLayout
+            android:orientation="vertical"
             android:layout_width="match_parent"
-            style="@style/TextCustomStyle"
-            app:met_floatingLabel="normal"
-            android:hint="Angle in degree"
-            android:inputType="number"
-            android:textSize="40sp"
-            android:paddingBottom="20dp"/>
+            android:animateLayoutChanges="true"
+            android:id="@+id/moving_timelapse_view"
+            android:layout_height="wrap_content">
 
-        <com.rengwuxian.materialedittext.MaterialEditText
-            android:id="@+id/shutter"
-            android:layout_width="match_parent"
-            style="@style/TextCustomStyle"
-            app:met_floatingLabel="normal"
-            android:hint="Shutter speed"
-            android:inputType="number"
-            android:textSize="40sp"
-            android:paddingBottom="20dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                style="@style/TextCustomStyle"
+                android:text="Moving direction"
+                android:paddingTop="10dp"
+                android:textSize="12sp"
+                android:id="@+id/label2"/>
 
+            <RadioGroup
+                android:id="@+id/movingDirection"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent">
+
+                <RadioButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/move_left"
+                    android:paddingRight="10dp"
+                    android:id="@+id/moveLeft" />
+
+                <RadioButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/move_right"
+                    android:checked="true"
+                    android:id="@+id/moveRight" />
+
+            </RadioGroup>
+
+            <com.rengwuxian.materialedittext.MaterialEditText
+                android:id="@+id/angle"
+                android:layout_width="match_parent"
+                style="@style/TextCustomStyle"
+                app:met_floatingLabel="normal"
+                android:hint="Angle in degree"
+                android:inputType="number"
+                android:textSize="40sp"
+                android:paddingBottom="20dp"/>
+
+            <com.rengwuxian.materialedittext.MaterialEditText
+                android:id="@+id/shutter"
+                android:layout_width="match_parent"
+                style="@style/TextCustomStyle"
+                app:met_floatingLabel="normal"
+                android:hint="Shutter speed"
+                android:inputType="number"
+                android:textSize="40sp"/>
+
+        </LinearLayout>
     </LinearLayout>
-
 </ScrollView>
