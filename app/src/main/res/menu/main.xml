@@ -11,4 +11,7 @@
         android:title="@string/item_refresh"
         android:icon="@drawable/refresh_white"
         app:showAsAction="ifRoom" />
+    <item android:id="@+id/connect_to_device"
+        android:title="Connect to device"
+        app:showAsAction="never"/>
 </menu>

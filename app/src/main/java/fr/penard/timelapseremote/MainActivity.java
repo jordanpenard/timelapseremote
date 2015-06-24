@@ -7,7 +7,6 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -28,12 +27,20 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
     ActionBarDrawerToggle mDrawerToggle;                  // Declaring Action Bar Drawer Toggle
 
+    BluetoothCustomAdapter bluetoothAdapter;
+
     FragmentCollection fragmentCollection;
 
     Bundle savedInstanceState;
 
-    boolean refresh = false;
+    boolean autoRefreshEnable = false;
 
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        bluetoothAdapter.disconnect();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,6 +98,15 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         mDrawerToggle.syncState();               // Finally we set the drawer toggle sync State
 
         onItemClicked(0);
+
+        // Instantiate the custom bluetooth adapter
+        try {
+            bluetoothAdapter = new BluetoothCustomAdapter(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        // Ask the user to connect a bluetooth device
+        bluetoothAdapter.connect();
     }
 
 
@@ -109,14 +125,16 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
         //noinspection SimplifiableIfStatement
         if (id == R.id.item_refresh) {
-            if (refresh) {
+            if (autoRefreshEnable) {
                 toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_white);
             } else
                 toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_color_accent);
 
-            refresh = !refresh;
+            autoRefreshEnable = !autoRefreshEnable;
 
             return true;
+        } else if (id == R.id.connect_to_device) {
+            bluetoothAdapter.connect();
         }
 
         return super.onOptionsItemSelected(item);
