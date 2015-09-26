@@ -17,7 +17,18 @@ public final class JsonProtocol {
     public static final String STEPS_PER_SHOT = "steps_per_shot";
     public static final String MOVE_RIGHT = "move_right";
     public static final String STOP_FOR_SHOT = "stop_for_shot";
+    public static final String BOARD_SETTINGS = "board_settings";
+    public static final String PROTOCOL_VERSION = "protocol_version";
+    public static final String STRICT_MODE = "strict_mode";
+    public static final String CAPABILITIES = "capabilities";
+    public static final String ONESHOT_SHUTTER_HOLD_DELAY = "oneshot_shutter_hold_delay";
+    public static final String NB_STEPS_FOR_FULL_PANNING = "nb_steps_for_full_panning";
+    public static final String REQUEST = "request";
+    public static final String REQUEST_ALL = "all";
+    public static final String REQUEST_ACTIVES = "actives";
 
+
+    enum requests {REQUEST_ALL, REQUEST_ACTIVES, REQUEST_BOARD_SETTINGS, REQUEST_TIMELAPSE_SETUP};
 
     static JSONObject generateTimelapsePacket(Option<Long> nb_shots,
                              Option<Long> intershot_delay,
@@ -62,6 +73,64 @@ public final class JsonProtocol {
         catch (NoValueException e) {} // Nothing to do, we don't want to add that field
         catch (JSONException e) {
             e.printStackTrace();
+        }
+    }
+
+    public static JSONObject generateSettingsPacket(Option<Boolean> strict_mode,
+                                                    Option<Long> oneshot_shutter_hold_delay,
+                                                    Option<Long> nb_steps_for_full_panning) throws JSONException {
+
+        try {
+
+            if (strict_mode.asValue() || oneshot_shutter_hold_delay.asValue() || nb_steps_for_full_panning.asValue()) {
+
+                JSONObject settings_packet = new JSONObject();
+
+                addItemIfNeeded(settings_packet, STRICT_MODE, strict_mode);
+                addItemIfNeeded(settings_packet, ONESHOT_SHUTTER_HOLD_DELAY, oneshot_shutter_hold_delay);
+                addItemIfNeeded(settings_packet, NB_STEPS_FOR_FULL_PANNING, nb_steps_for_full_panning);
+
+                return new JSONObject().put(BOARD_SETTINGS, settings_packet);
+            } else {
+                return new JSONObject();
+            }
+        }
+        catch (JSONException e) {
+            throw e;
+        }
+    }
+
+    public static JSONObject generateRequestPacket(requests request) throws JSONException {
+
+        try {
+
+            String requestToSend;
+
+            switch (request) {
+                case REQUEST_ALL:
+                    requestToSend = REQUEST_ALL;
+                    break;
+
+                case REQUEST_ACTIVES:
+                    requestToSend = REQUEST_ALL;
+                    break;
+
+                case REQUEST_BOARD_SETTINGS:
+                    requestToSend = BOARD_SETTINGS;
+                    break;
+
+                case REQUEST_TIMELAPSE_SETUP:
+                    requestToSend = TIMELAPSE_SETUP;
+                    break;
+
+                default:
+                    throw new RuntimeException("case item missing in generateRequestPacket");
+            }
+
+            return new JSONObject().put(REQUEST, requestToSend);
+        }
+        catch (JSONException e) {
+            throw e;
         }
     }
 }

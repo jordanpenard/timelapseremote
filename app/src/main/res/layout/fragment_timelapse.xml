@@ -167,7 +167,7 @@
             android:layout_marginTop="20dp"
             android:layout_marginBottom="20dp"
             android:text="Send"
-            android:id="@+id/send_json"
+            android:id="@+id/send_timelapse"
             android:layout_gravity="center_horizontal" />
     </LinearLayout>
 </ScrollView>

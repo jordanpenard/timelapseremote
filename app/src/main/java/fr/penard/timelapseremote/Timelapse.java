@@ -18,6 +18,8 @@ import com.rengwuxian.materialedittext.MaterialEditText;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import fr.penard.timelapseremote.Helper;
+
 
 /**
  * A simple {@link Fragment} subclass.
@@ -38,7 +40,7 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
 
         // Listener for the checkbox (moving timelapse)
         ((CheckBox)view.findViewById(R.id.moving_timelapse)).setOnCheckedChangeListener(this);
-        view.findViewById(R.id.send_json).setOnClickListener(this);
+        view.findViewById(R.id.send_timelapse).setOnClickListener(this);
 
         return view;
     }
@@ -64,7 +66,7 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
     @Override
     public void onClick(View v) {
 
-        if (v.getId() == R.id.send_json) {
+        if (v.getId() == R.id.send_timelapse) {
 
             Option<Long> nb_shots;
             Option<Long> intershot_delay;
@@ -74,10 +76,10 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
 
             View rootView = v.getRootView();
 
-            Long numberOfFrame = getEditText(rootView, R.id.number_of_frame);
-            Long delayH = getEditText(rootView, R.id.delay_h);
-            Long delayM = getEditText(rootView, R.id.delay_m);
-            Long delayS = getEditText(rootView, R.id.delay_s);
+            Long numberOfFrame = Helper.getEditText(rootView, R.id.number_of_frame);
+            Long delayH = Helper.getEditText(rootView, R.id.delay_h);
+            Long delayM = Helper.getEditText(rootView, R.id.delay_m);
+            Long delayS = Helper.getEditText(rootView, R.id.delay_s);
             Long delayInS = delayH * 3600 + delayM * 60 + delayS;
 
             // Values to send
@@ -100,11 +102,4 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
         }
     }
 
-    private Long getEditText (View rootView, int resourceID) {
-        String content = ((MaterialEditText)rootView.findViewById(resourceID)).getText().toString();
-        if (content.equals(""))
-            return 0L;
-        else
-            return Long.decode(content);
-    }
 }
