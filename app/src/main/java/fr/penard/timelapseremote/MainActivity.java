@@ -1,12 +1,14 @@
 package fr.penard.timelapseremote;
 
 import android.content.Context;
+import android.os.Handler;
 import android.support.v7.app.ActionBar;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -14,6 +16,7 @@ import android.support.v4.widget.DrawerLayout;
 
 import android.support.v7.widget.Toolbar;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -42,6 +45,10 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
     Settings settings_fragment;
     Timelapse timelapse_fragment;
+
+    private int mInterval = 5000; // 5 seconds by default, can be changed later
+    private Handler mHandler;
+
 
 
     @Override
@@ -110,6 +117,8 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
         onItemClicked(0);
 
+        mHandler = new Handler();
+
         // Instantiate the custom bluetooth adapter
         try {
             bluetoothAdapter = new BluetoothCustomAdapter(this);
@@ -120,11 +129,43 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         bluetoothAdapter.connect();
     }
 
+    Runnable mStatusChecker = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                bluetoothAdapter.send(JsonProtocol.generateRequestPacket(JsonProtocol.requests.REQUEST_ACTIVES));
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+            mHandler.postDelayed(mStatusChecker, mInterval);
+        }
+    };
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main, menu);
         return true;
+    }
+
+    private void enableAutoRefresh() {
+        // Change the refresh logo
+        toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_color_accent);
+
+        // Run the repeated task
+        mStatusChecker.run();
+
+        autoRefreshEnable = true;
+    }
+
+    private void disableAutoRefresh() {
+        // Change the refresh logo
+        toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_white);
+
+        // Stop the repeated task
+        mHandler.removeCallbacks(mStatusChecker);
+
+        autoRefreshEnable = false;
     }
 
     @Override
@@ -135,15 +176,14 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         int id = item.getItemId();
 
         //noinspection SimplifiableIfStatement
-        if (id == R.id.item_refresh) {
+        if (id == R.id.item_refresh && bluetoothAdapter.isConnected()) {
             if (autoRefreshEnable) {
-                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_white);
-            } else
-                toolbar.getMenu().findItem(R.id.item_refresh).setIcon(R.drawable.refresh_color_accent);
-
-            autoRefreshEnable = !autoRefreshEnable;
-
+                disableAutoRefresh();
+            } else {
+                enableAutoRefresh();
+            }
             return true;
+
         } else if (id == R.id.connect_to_device) {
             bluetoothAdapter.connect();
         }
@@ -192,7 +232,27 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
                         break;
 
                     case "ack":
-                        // TODO
+                        switch (jsonObject.getJSONObject(currentKey).getInt("id")) {
+                            case 0:
+                                if (autoRefreshEnable) {
+                                    disableAutoRefresh();
+                                }
+
+                                Log.d("ack", "OK");
+
+                                Context context = getApplicationContext();
+                                CharSequence text = "OK";
+                                int duration = Toast.LENGTH_SHORT;
+
+                                Toast toast = Toast.makeText(context, text, duration);
+                                toast.show();
+
+                                break;
+
+                            default:
+                                // TODO
+                                break;
+                        }
                         break;
                 }
             } catch (JSONException e) {

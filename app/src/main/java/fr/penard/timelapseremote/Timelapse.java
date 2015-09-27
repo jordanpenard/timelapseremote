@@ -5,7 +5,6 @@ import android.content.Context;
 import android.os.Bundle;
 import android.app.Fragment;
 import android.text.Editable;
-import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -18,12 +17,8 @@ import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.RadioButton;
 import android.widget.TextView;
 
-import com.rengwuxian.materialedittext.MaterialEditText;
-
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import fr.penard.timelapseremote.Helper;
 
 
 /**
@@ -77,7 +72,7 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
 
     public void onResume (){
         super.onResume();
-        
+
         Log.d("onResume", "");
         refreshView();
     }
@@ -353,7 +348,10 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
             }
             Log.d("processStepsPerShot", "set angle " + angleInDegree.toString());
 
-            ((TextView)view.findViewById(R.id.angle)).setText(angleInDegree.toString());
+            if (angleInDegree == 0L)
+                ((TextView)view.findViewById(R.id.angle)).setText("");
+            else
+                ((TextView)view.findViewById(R.id.angle)).setText(angleInDegree.toString());
         }
     }
 
@@ -370,7 +368,10 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
             } else {
                 stepsPerShot = 0L;
             }
-            ((TextView)view.findViewById(R.id.steps_per_shot)).setText(stepsPerShot.toString());
+            if (stepsPerShot == 0L)
+                ((TextView)view.findViewById(R.id.steps_per_shot)).setText("");
+            else
+                ((TextView)view.findViewById(R.id.steps_per_shot)).setText(stepsPerShot.toString());
         }
     }
 

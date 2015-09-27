@@ -229,5 +229,13 @@ public class BluetoothCustomAdapter {
         }
     }
 
+
+    public Boolean isConnected() {
+        if (BTSocket != null)
+            return BTSocket.isConnected();
+        else
+            return false;
+    }
+
 }
 

@@ -115,7 +115,7 @@ public final class JsonProtocol {
                     break;
 
                 case REQUEST_ACTIVES:
-                    requestToSend = REQUEST_ALL;
+                    requestToSend = REQUEST_ACTIVES;
                     break;
 
                 case REQUEST_BOARD_SETTINGS:
