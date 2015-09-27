@@ -10,6 +10,8 @@ import org.json.JSONObject;
 public final class JsonProtocol {
 
 
+    public static final String CURRENT_PROTOCOL_VERSION = "v2.1";
+
     public static final String TIMELAPSE_SETUP = "timelapse_setup";
     public static final String NB_SHOTS = "nb_shots";
     public static final String INTERSHOT_DELAY = "intershot_delay";
@@ -86,6 +88,7 @@ public final class JsonProtocol {
 
                 JSONObject settings_packet = new JSONObject();
 
+                settings_packet.put(PROTOCOL_VERSION, CURRENT_PROTOCOL_VERSION);
                 addItemIfNeeded(settings_packet, STRICT_MODE, strict_mode);
                 addItemIfNeeded(settings_packet, ONESHOT_SHUTTER_HOLD_DELAY, oneshot_shutter_hold_delay);
                 addItemIfNeeded(settings_packet, NB_STEPS_FOR_FULL_PANNING, nb_steps_for_full_panning);

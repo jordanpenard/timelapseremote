@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.os.Message;
 import android.util.Log;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -88,7 +89,7 @@ public class BluetoothCustomAdapter {
     // Will cancel an in-progress connection, and close the socket
     public void disconnect() {
         if (commThread != null && commThread.isAlive()){
-            // Do some stuff to stop the thread
+            // TODO We need to stop it....
         }
         if (BTSocket != null) {
             try {
@@ -151,7 +152,54 @@ public class BluetoothCustomAdapter {
             } catch (IOException e) {
             }
 
+            try {
+                send(JsonProtocol.generateRequestPacket(JsonProtocol.requests.REQUEST_ALL));
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
             progressDialog.dismiss();
+
+            byte[] buffer = new byte[1024];
+            int begin = 0;
+            int bytes = 0;
+            while (true) {
+                try {
+                    bytes += inputStream.read(buffer, bytes, buffer.length - bytes);
+                    for(int i = begin; i < bytes; i++) {
+                        if (buffer[i] == 0) {
+                            //Log.d("BTReceive", bytes + " bytes");
+                            mHandler.obtainMessage(1, begin, i-1, buffer).sendToTarget();
+                            begin = i+1;
+                            if(i == bytes - 1) {
+                                bytes = 0;
+                                begin = 0;
+                                //Log.d("BTReceive", "Buffer reset");
+                            }
+                        }
+                    }
+                } catch (IOException e) {
+                    break;
+                }
+            }
+        }
+    };
+
+    Handler mHandler = new Handler() {
+        @Override
+        public void handleMessage(Message msg) {
+            byte[] writeBuf = (byte[]) msg.obj;
+            int begin = (int)msg.arg1;
+            int end = (int)msg.arg2;
+
+            switch(msg.what) {
+                case 1:
+                    String writeMessage = new String(writeBuf);
+                    //Log.d("BTReceive", "begin : " + begin + ", end : " + (end+1));
+                    Log.d("BTReceive", writeMessage.substring(begin, end+1));
+                    mainActivity.onReceiveJsonPacket(writeMessage.substring(begin, end+1));
+                    break;
+            }
         }
     };
 
@@ -172,6 +220,7 @@ public class BluetoothCustomAdapter {
         if (BTSocket != null && BTSocket.isConnected() && outputStream != null) {
             try {
                 Log.d("BTSend", "sending...");
+                Log.d("BTSend", request.toString());
                 outputStream.write((request.toString() + '\0').getBytes());
                 Log.d("BTSend", "Done");
             } catch (IOException e) {

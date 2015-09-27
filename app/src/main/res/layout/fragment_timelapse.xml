@@ -140,16 +140,72 @@
 
             </RadioGroup>
 
-            <com.rengwuxian.materialedittext.MaterialEditText
-                android:id="@+id/angle"
-                android:layout_width="match_parent"
-                style="@style/TextCustomStyle"
-                app:met_floatingLabel="normal"
-                android:hint="Angle in degree"
-                android:inputType="number"
-                android:textSize="40sp"
-                android:paddingBottom="20dp"/>
+            <CheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Stop for the photo"
+                android:textColor="@color/darkGray"
+                android:textSize="16sp"
+                android:id="@+id/stop_for_shot" />
 
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioGroup
+                    android:id="@+id/setAngleOrSteps"
+                    android:orientation="vertical"
+                    android:layout_marginRight="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content">
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:layout_marginTop="35dp"
+                        android:id="@+id/selectSteps" />
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="55dp"
+                        android:id="@+id/selectAngle" />
+
+                </RadioGroup>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.rengwuxian.materialedittext.MaterialEditText
+                        android:id="@+id/steps_per_shot"
+                        android:layout_width="match_parent"
+                        style="@style/TextCustomStyle"
+                        app:met_floatingLabel="normal"
+                        android:hint="Nb steps/photo"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:textSize="40sp"/>
+
+                    <com.rengwuxian.materialedittext.MaterialEditText
+                        android:id="@+id/angle"
+                        android:enabled="false"
+                        android:layout_width="match_parent"
+                        style="@style/TextCustomStyle"
+                        app:met_floatingLabel="normal"
+                        android:hint="Angle in degree"
+                        android:inputType="number"
+                        android:textSize="40sp"
+                        android:paddingBottom="20dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+<!--
             <com.rengwuxian.materialedittext.MaterialEditText
                 android:id="@+id/shutter"
                 android:layout_width="match_parent"
@@ -158,7 +214,7 @@
                 android:hint="Shutter speed"
                 android:inputType="number"
                 android:textSize="40sp"/>
-
+-->
         </LinearLayout>
 
         <Button

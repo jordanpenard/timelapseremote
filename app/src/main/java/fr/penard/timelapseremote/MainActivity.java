@@ -15,6 +15,11 @@ import android.support.v4.widget.DrawerLayout;
 import android.support.v7.widget.Toolbar;
 import android.view.inputmethod.InputMethodManager;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Iterator;
+
 public class MainActivity extends AppCompatActivity implements DrawerAdapter.DrawerAdapterCallback {
 
 
@@ -35,6 +40,9 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
 
     boolean autoRefreshEnable = false;
 
+    Settings settings_fragment;
+    Timelapse timelapse_fragment;
+
 
     @Override
     protected void onDestroy() {
@@ -48,9 +56,12 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
         this.savedInstanceState = savedInstanceState;
         setContentView(R.layout.activity_main);
 
+        settings_fragment = new Settings();
+        timelapse_fragment = new Timelapse();
+
         fragmentCollection = new FragmentCollection();
-        fragmentCollection.addFragment(getString(R.string.title_timelapse), R.drawable.mode_timelapse, new Timelapse());
-        fragmentCollection.addFragment(getString(R.string.title_settings), R.drawable.mode_setting, new Settings());
+        fragmentCollection.addFragment(getString(R.string.title_timelapse), R.drawable.mode_timelapse, timelapse_fragment);
+        fragmentCollection.addFragment(getString(R.string.title_settings), R.drawable.mode_setting, settings_fragment);
 
         toolbar = (Toolbar) findViewById(R.id.tool_bar);
         setSupportActionBar(toolbar); // Attaching the layout to the toolbar object
@@ -154,5 +165,43 @@ public class MainActivity extends AppCompatActivity implements DrawerAdapter.Dra
             actionBar.setTitle(fragmentCollection.getFragmentName(itemClicked));
 
         Drawer.closeDrawers();
+    }
+
+    void onReceiveJsonPacket(String jsonPacket) {
+
+        JSONObject jsonObject;
+
+        try {
+            jsonObject = new JSONObject(jsonPacket);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        for (Iterator<String> items = jsonObject.keys(); items.hasNext();){
+            String currentKey = items.next();
+
+            try {
+                switch (currentKey) {
+                    case "board_settings":
+                        settings_fragment.onReceiveJsonPacket(jsonObject.getJSONObject(currentKey));
+                        break;
+
+                    case "timelapse_setup":
+                        timelapse_fragment.onReceiveJsonPacket(jsonObject.getJSONObject(currentKey));
+                        break;
+
+                    case "ack":
+                        // TODO
+                        break;
+                }
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public interface JsonPacketReceived{
+        void onReceiveJsonPacket(JSONObject jsonObject);
     }
 }
