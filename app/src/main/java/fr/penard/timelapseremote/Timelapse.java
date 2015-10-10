@@ -339,7 +339,7 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
         if (selectSteps) {
             if (((MainActivity) getActivity()).settings_fragment.getNbStepsForFullPanning() != 0L
                     && stepsPerShot != 0L
-                    && numberOfFrame > 2) {
+                    && numberOfFrame >= 2) {
 
                 angleInDegree = stepsPerShot * (numberOfFrame - 1) * 360
                         / ((MainActivity) getActivity()).settings_fragment.getNbStepsForFullPanning();
@@ -361,7 +361,7 @@ public class Timelapse extends Fragment implements OnCheckedChangeListener, View
         if (!selectSteps) {
             if (((MainActivity) getActivity()).settings_fragment.getNbStepsForFullPanning() != 0L
                     && angleInDegree != 0L
-                    && numberOfFrame > 2) {
+                    && numberOfFrame >= 2) {
 
                 stepsPerShot = angleInDegree * ((MainActivity) getActivity()).settings_fragment.getNbStepsForFullPanning()
                         / (360 * (numberOfFrame - 1));
