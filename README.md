@@ -4,7 +4,7 @@
 
 * This this an Android app to control a motorized tripod head and a camera
 * Main goal is to do timelapse photography with it
-* The motorized head project can be found on [ this repo ](https://bitbucket.org/xantra/pantilthead)
+* The motorized head project can be found on [ this repo ](https://github.com/jordanpenard/pantilthead)
 
 ### How do I get set up? ###
 
